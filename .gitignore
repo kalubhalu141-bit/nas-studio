@@ -1,0 +1,13 @@
+# dependencies (native module — reinstalled on deploy)
+node_modules/
+
+# local data
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# secrets
+.env*
+
+# vercel build cache
+.vercel

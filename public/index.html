@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAS Studio — Start selling from a single photo</title>
+<meta name="description" content="Turn a single photo into a full storefront, ads, content, community and 0%-fee payments — powered by free on-device AI.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">◆ NAS <span>Studio</span></div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="build">① Build Store</button>
+    <button class="tab" data-tab="ads">✦ Magic Ads</button>
+    <button class="tab" data-tab="content">✦ Magic Content</button>
+    <button class="tab" data-tab="community">✦ Community</button>
+    <button class="tab" data-tab="payments">✦ Zero Link</button>
+    <button class="tab" data-tab="tools">✦ Studio Tools</button>
+    <button class="tab" data-tab="workbench">★ AI Workbench</button>
+    <button class="tab" data-tab="github">◆ GitHub</button>
+  </nav>
+  <div class="engine" id="engineInfo">AI: loading…</div>
+</header>
+
+<section class="hero">
+  <h1>Start selling from <em>a single photo</em></h1>
+  <p>NAS Studio builds your storefront, runs your ad campaigns, creates content, grows a community and takes payments — all with free on-device AI, no API keys. Plus 60+ free AI engines and one-click GitHub repo → store generation.</p>
+</section>
+
+<main>
+  <!-- BUILD -->
+  <div class="panel active" id="panel-build">
+    <div class="grid2">
+      <div class="card">
+        <h3>① Upload a product photo</h3>
+        <label class="drop" for="photo"><input type="file" id="photo" accept="image/*" hidden>
+          <span>📷 Click to upload — AI reads your photo</span></label>
+        <img id="preview" class="preview" style="display:none">
+        <label class="chk"><input type="checkbox" id="useVision" checked> Use free AI vision (describe photo automatically)</label>
+        <div class="status" id="capStatus"></div>
+        <h3>② Product details</h3>
+        <input id="pname" placeholder="Product / offer name">
+        <input id="pcategory" placeholder="Category (e.g. jewellery, yoga class, ebook)">
+        <textarea id="pcaption" placeholder="Describe your product (AI fills this from the photo)"></textarea>
+        <div class="row">
+          <input id="pprice" placeholder="Price (e.g. $49)">
+          <select id="ptone"><option value="warm">Warm</option><option value="bold">Bold</option>
+            <option value="playful">Playful</option><option value="premium">Premium</option></select>
+        </div>
+        <input id="paudience" placeholder="Who is it for? (e.g. busy moms, beginners)">
+        <button class="primary" id="buildStore">✨ AI, build my store</button>
+      </div>
+      <div class="card"><h3>Your storefront</h3><div id="storeOut" class="out"><p class="hint">Upload a photo and hit “build my store”.</p></div></div>
+    </div>
+  </div>
+
+  <!-- ADS -->
+  <div class="panel" id="panel-ads">
+    <div class="card">
+      <h3>✦ Magic Ads — launch in 3 clicks</h3>
+      <p class="hint">Uses your product details from the Build tab.</p>
+      <div class="row">
+        <select id="adGoal"><option value="sales">Goal: Sales</option><option value="leads">Goal: Leads</option>
+          <option value="awareness">Goal: Awareness</option></select>
+        <button class="primary" id="genAds">Generate campaign</button>
+      </div>
+      <div id="adsOut" class="out"></div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="panel" id="panel-content">
+    <div class="card">
+      <h3>✦ Magic Content — a whole content team in one click</h3>
+      <div class="row">
+        <select id="contentDays"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select>
+        <button class="primary" id="genContent">Generate content calendar</button>
+      </div>
+      <div id="contentOut" class="out"></div>
+    </div>
+  </div>
+
+  <!-- COMMUNITY -->
+  <div class="panel" id="panel-community">
+    <div class="grid2">
+      <div class="card">
+        <h3>✦ Community Feed — customers you own</h3>
+        <button class="primary" id="genCommunity">Suggest events & challenges</button>
+        <div id="communityOut" class="out"></div>
+      </div>
+      <div class="card">
+        <h3>Join the community</h3>
+        <input id="memberName" placeholder="Name">
+        <input id="memberEmail" placeholder="Email">
+        <button class="primary" id="joinBtn">Join</button>
+        <h3 style="margin-top:18px">Feed</h3>
+        <div id="feed" class="out"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENTS -->
+  <div class="panel" id="panel-payments">
+    <div class="grid2">
+      <div class="card">
+        <h3>✦ Zero Link — accept payments, 0% fees</h3>
+        <input id="coProduct" placeholder="Product">
+        <input id="coAmount" placeholder="Amount">
+        <input id="coBuyer" placeholder="Buyer name">
+        <input id="coEmail" placeholder="Buyer email">
+        <button class="primary" id="coPay">Pay now (0% fees)</button>
+      </div>
+      <div class="card"><h3>Orders dashboard</h3><div id="orders" class="out"></div></div>
+    </div>
+  </div>
+  <!-- STUDIO TOOLS (competitor-parity) -->
+  <div class="panel" id="panel-tools">
+    <p class="hint" style="margin:0 0 14px">Extra AI tools matching Shopify, Stan Store, Beacons, Gumroad, Kajabi & Linktree — all free, no keys. Uses your Build-tab product details automatically.</p>
+    <div class="tool-grid">
+      <div class="card"><h3>🎨 Brand Kit</h3>
+        <input id="brandKw" placeholder="Keyword (e.g. moon jewellery)">
+        <select id="brandVibe"><option value="modern">Modern</option><option value="luxe">Luxe</option><option value="warm">Warm</option><option value="fresh">Fresh</option></select>
+        <button class="primary" id="genBrand">Generate names + logo + palette</button>
+        <div id="brandOut" class="out"></div></div>
+
+      <div class="card"><h3>✍️ SEO Blog Writer</h3>
+        <input id="blogTopic" placeholder="Blog topic">
+        <button class="primary" id="genBlog">Write article</button>
+        <div id="blogOut" class="out"></div></div>
+
+      <div class="card"><h3>📧 Email Campaigns</h3>
+        <select id="emailType"><option value="welcome">Welcome sequence</option><option value="launch">Launch sequence</option><option value="promo">Promo sequence</option></select>
+        <button class="primary" id="genEmail">Generate emails</button>
+        <div id="emailOut" class="out"></div></div>
+
+      <div class="card"><h3>💰 Pricing Advisor</h3>
+        <input id="priceCost" placeholder="Your cost per unit (optional)">
+        <button class="primary" id="genPricing">Suggest tiers</button>
+        <div id="pricingOut" class="out"></div></div>
+
+      <div class="card"><h3>⭐ Review Sentiment (AI)</h3>
+        <textarea id="reviewText" placeholder="Paste reviews, one per line"></textarea>
+        <label class="chk"><input type="checkbox" id="useNeural"> Use free neural model (browser)</label>
+        <button class="primary" id="genSentiment">Analyse</button>
+        <div id="sentimentOut" class="out"></div></div>
+
+      <div class="card"><h3>🛒 Upsell & Bundles</h3>
+        <button class="primary" id="genUpsell">Suggest upsells</button>
+        <div id="upsellOut" class="out"></div></div>
+
+      <div class="card"><h3>📈 Sales Forecast</h3>
+        <button class="primary" id="genForecast">Forecast from real orders</button>
+        <div id="forecastOut" class="out"></div></div>
+
+      <div class="card"><h3>🔗 Link-in-Bio</h3>
+        <button class="primary" id="genLinkbio">Build my bio page</button>
+        <div id="linkbioOut" class="out"></div></div>
+    </div>
+  </div>
+
+  <!-- AI WORKBENCH (infinite features) -->
+  <div class="panel" id="panel-workbench">
+    <p class="hint" style="margin:0 0 14px">All free, on-device, no API keys. Pick an engine, enter your product, get instant copy. <span id="wbCount" class="nps">…</span> engines available.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>★ Pick an engine</h3>
+        <select id="wbEngine"></select>
+        <input id="wbName" placeholder="Product / brand / repo name">
+        <input id="wbCategory" placeholder="Category (e.g. jewellery, course)">
+        <textarea id="wbCaption" placeholder="Describe it (optional)"></textarea>
+        <input id="wbAudience" placeholder="Audience (optional)">
+        <button class="primary" id="wbRun">✨ Run engine</button>
+      </div>
+      <div class="card"><h3>Output</h3><div id="wbOut" class="out"><p class="hint">Select an engine and run it.</p></div></div>
+    </div>
+    <div id="wbGrid" class="tool-grid" style="margin-top:18px"></div>
+  </div>
+
+  <!-- GITHUB -->
+  <div class="panel" id="panel-github">
+    <p class="hint" style="margin:0 0 14px">Turn any public GitHub repo into a store + landing + marketing copy — free, no keys. Just paste <code>owner/repo</code>.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>◆ Import a repo</h3>
+        <input id="ghRepo" placeholder="owner/repo  (e.g. expressjs/express)">
+        <input id="ghAudience" placeholder="Target audience (optional)">
+        <div class="row">
+          <button class="primary" id="ghAnalyze">Analyse & generate</button>
+          <button class="primary" id="ghImport" style="background:#2d3436">Save repo</button>
+        </div>
+        <div id="ghOut" class="out"></div>
+      </div>
+      <div class="card">
+        <h3>Recent repos</h3>
+        <div id="ghRecent" class="out"><p class="hint">No repos imported yet.</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="toast" class="toast"></div>
+<footer>Built on NAS Studio · free on-device AI · no API keys · your data stays yours</footer>
+<script src="vision.js" type="module"></script>
+<script src="app.js"></script>
+</body>
+</html>
